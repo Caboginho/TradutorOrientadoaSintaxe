@@ -1,0 +1,32 @@
+@startuml
+enum TokenType {
+ NUM
+ ID
+ PLUS
+ MINUS
+ MUL
+ DIV
+ LPAREN
+ RPAREN
+ END
+ INVALID
+}
+class Token {
+ +type: TokenType
+ +lexeme: string
+}
+class Parser {
+ -input: string
+ -pos: size_t
+ -lookahead: Token
+ +nextToken()
+ +parse()
+ +expr()
+ +term()
+ +factor()
+ -rexpr()
+ -rterm()
+}
+Parser *-- Token : lookahead
+Token --> TokenType
+@enduml

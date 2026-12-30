@@ -1,0 +1,14 @@
+@startuml
+left to right direction
+actor Usuário
+rectangle "Tradutor Orientado a Sintaxe" {
+ usecase "Digitar expressões aritméticas" as U1
+ usecase "Analisar tokens e gramática" as U2
+ usecase "Converter para notação pós-fixa" as U3
+ usecase "Receber erro de sintaxe" as U4
+}
+Usuário --> U1
+U1 --> U2
+U2 --> U3 : entrada válida
+U2 --> U4 : entrada inválida
+@enduml
